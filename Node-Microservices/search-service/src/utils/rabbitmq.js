@@ -12,10 +12,10 @@ async function connectToRabbitMQ() {
     channel = await connection.createChannel();
 
     await channel.assertExchange(EXCHANGE_NAME, "topic", { durable: false });
-    logger.info("Connected to rabbit mq");
+    logger.info("Connected to rabbit MQ");
     return channel;
   } catch (e) {
-    logger.error("Error connecting to rabbit mq", e);
+    logger.error("Error connecting to rabbit MQ", e);
   }
 }
 
@@ -36,5 +36,4 @@ async function consumeEvent(routingKey, callback) {
 
   logger.info(`Subscribed to event: ${routingKey}`);
 }
-
 module.exports = { connectToRabbitMQ, consumeEvent };
